@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechCharge Smart Plus - Kiểm Soát Năng Lượng Tuyệt Đối</title>
+    <style>
+      /* Thiết lập cơ bản */
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f4f4f4;
+        color: #333;
+      }
+      .container {
+        width: 80%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* Màu sắc Thương hiệu */
+      :root {
+        --primary-color: #000033; /* Xanh Navy - Nhận diện thương hiệu */
+        --secondary-color: #ffd700; /* Vàng Gold - Nổi bật CTA */
+        --text-light: #fff;
+        --text-dark: #333;
+      }
+
+      /* Hero Section (ĐÃ CHỈNH SỬA - Thêm ảnh nền) */
+      .hero {
+        position: relative; /* Quan trọng để lớp phủ hoạt động */
+        background-color: var(--primary-color);
+        /* THAY ĐƯỜNG DẪN ẢNH CỦA BẠN VÀO ĐÂY */
+        background-image: url('tech.jpg'); 
+        background-size: cover; /* Phóng to ảnh để bao phủ */
+        background-position: center center; /* Căn giữa ảnh */
+        background-repeat: no-repeat;
+        
+        color: var(--text-light);
+        text-align: center;
+        padding: 80px 20px;
+        min-height: 450px; /* Chiều cao tối thiểu cho phép ảnh hiển thị */
+      }
+      /* Lớp phủ (Overlay) để chữ dễ đọc trên nền ảnh */
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 51, 0.4); /* Lớp phủ Xanh Navy mờ */
+        z-index: 0;
+      }
+      .hero .container {
+        position: relative; /* Đảm bảo nội dung nằm trên lớp phủ */
+        z-index: 1;
+      }
+      .hero h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7); /* Tăng độ tương phản */
+      }
+      .hero h2 {
+         text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+      }
+      .hero p {
+        font-size: 1.2em;
+        margin-bottom: 30px;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+      }
+
+      /* CTA Button */
+      .cta-button {
+        display: inline-block;
+        background-color: var(--secondary-color);
+        color: var(--text-dark);
+        padding: 15px 30px;
+        text-decoration: none;
+        font-size: 1.3em;
+        font-weight: bold;
+        border-radius: 5px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        transition: background-color 0.3s;
+      }
+      .cta-button:hover {
+        background-color: #ffc107;
+      }
+      .cta-subtext {
+        font-size: 0.9em;
+        margin-top: 10px;
+        display: block;
+      }
+
+      /* USP Section */
+      .usp-section {
+        text-align: center;
+        padding: 60px 20px;
+        background-color: #fff;
+      }
+      .usp-section h2 {
+        font-size: 2em;
+        color: var(--primary-color);
+        margin-bottom: 40px;
+      }
+      .usp-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+      .usp-item {
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+      }
+      .usp-item h3 {
+        color: var(--primary-color);
+        margin-top: 15px;
+      }
+
+      /* Trust Section */
+      .trust-section {
+        padding: 40px 20px;
+        background-color: #eee;
+        text-align: center;
+      }
+      .trust-section h2 {
+        color: var(--primary-color);
+        margin-bottom: 30px;
+      }
+      .testimonial {
+        font-style: italic;
+        max-width: 600px;
+        margin: 20px auto;
+      }
+
+      /* Pricing Section (ĐÃ CHỈNH SỬA - Hai cột ngang) */
+      .pricing-section {
+        padding: 60px 20px;
+        text-align: center;
+      }
+      .pricing-cards-wrapper { /* Lớp mới để chứa 2 thẻ ngang */
+        display: flex; 
+        justify-content: center; /* Căn giữa các thẻ */
+        gap: 30px; /* Khoảng cách giữa 2 thẻ */
+        flex-wrap: wrap; /* Cho phép xuống dòng trên màn hình nhỏ */
+      }
+      .pricing-card {
+        flex: 1; /* Cho phép thẻ co giãn */
+        min-width: 300px;
+        max-width: 400px;
+        border: 2px solid var(--secondary-color);
+        padding: 30px;
+        border-radius: 10px;
+        margin-top: 20px; /* Khoảng cách với tiêu đề */
+      }
+      .pricing-card h3 {
+        color: var(--primary-color);
+        font-size: 1.8em;
+      }
+      .price {
+        font-size: 2.5em;
+        color: #e53935;
+        font-weight: bold;
+        margin: 10px 0;
+      }
+
+      /* CTA Form (Final Action) */
+      .final-cta {
+        text-align: center;
+        padding: 50px 20px;
+        background-color: var(--primary-color);
+        color: var(--text-light);
+      }
+      .final-cta h2 {
+        font-size: 1.8em;
+        margin-bottom: 20px;
+      }
+      .email-form input[type="email"] {
+        padding: 10px;
+        width: 60%;
+        max-width: 300px;
+        margin-right: 10px;
+        border: none;
+        border-radius: 5px;
+      }
+      .email-form button {
+        background-color: var(--secondary-color);
+        color: var(--text-dark);
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      /* Media Query cho di động */
+      @media (max-width: 768px) {
+        .usp-grid {
+          grid-template-columns: 1fr; /* 1 cột trên di động */
+        }
+        .pricing-cards-wrapper {
+          flex-direction: column; /* Xếp chồng thẻ giá trên di động */
+          align-items: center;
+        }
+        .pricing-card {
+            min-width: 90%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <div class="container">
+        <h1>KIỂM SOÁT NĂNG LƯỢNG TUYỆT ĐỐI.</h1>
+        <h2>Sạc dự phòng duy nhất hiển thị chính xác công suất (W).</h2>
+        <p>
+          TechCharge Smart Plus 20.000mAh: An toàn tuyệt đối. Minh bạch từng
+          Watt.
+        </p>
+
+        <a href="#mua" class="cta-button">
+          MUA NGAY - NHẬN ƯU ĐÃI 15%
+          <span class="cta-subtext"
+            >Chỉ áp dụng cho 500 đơn hàng đầu tiên!
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <div class="usp-section">
+      <div class="container">
+        <h2>3 LÝ DO TECHCHARGE LÀ GIẢI PHÁP NĂNG LƯỢNG THÔNG MINH NHẤT</h2>
+        <div class="usp-grid">
+          <div class="usp-item" style="background-color: rgb(134, 243, 243);">
+            <h3>MINH BẠCH TỪNG WATT</h3>
+            <p>
+              Theo dõi công suất sạc thực tế (W), nhiệt độ pin, và thời gian sạc
+              còn lại trên màn hình LCD 1.5 inch. Kiểm soát tốc độ chưa từng có.
+            </p>
+          </div>
+          <div class="usp-item" style="background-color: rgb(119, 119, 242);">
+            <h3>SẠC NHANH ĐA NĂNG PD 30W</h3>
+            <p>
+              Cổng USB-C PD 30W cấp nguồn khẩn cấp cho MacBook Air/iPad Pro. Sạc
+              đồng thời 3 thiết bị (có dây & sạc không dây 15W).
+            </p>
+          </div>
+          <div class="usp-item" style="background-color: rgb(244, 201, 122);">
+            <h3>AN TOÀN TUYỆT ĐỐI VỚI SMART IC GEN 2</h3>
+            <p>
+              Bảo vệ bằng chip Smart IC Gen 2 và 9 lớp bảo vệ điện tử (chống quá
+              nhiệt, quá áp, đoản mạch). An tâm tuyệt đối.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-section">
+      <div class="container">
+        <h2>ĐƯỢC CHỨNG NHẬN VÀ ĐÁNH GIÁ CAO</h2>
+        <img
+          src="https://via.placeholder.com/300x50?text=CE+FCC+RoHS+Certified"
+          alt="Chứng nhận an toàn"
+          style="margin-bottom: 20px"
+        />
+        <div class="testimonial">
+          <p>
+            "Không còn phải đoán! Tôi biết chính xác tốc độ sạc của iPhone 15
+            Pro Max là 27W. TechCharge giải quyết được nỗi lo lớn nhất của tôi.
+            Tuyệt vời!"
+          </p>
+          <p>— Nguyễn Q.Linh, Tech Savvy Students, TP.HP</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pricing-section" id="mua">
+      <h2>CHỌN GIẢI PHÁP NĂNG LƯỢNG CỦA BẠN</h2>
+      <p>
+        Giá trị tăng thêm là chi phí cho sự an toàn và kiểm soát năng lượng.
+      </p>
+
+      <div class="container pricing-cards-wrapper">
+        <div class="pricing-card">
+          <h3>SMART PLUS 10.000mAh (Khuyên dùng)</h3>
+          <p>PD 20W Max, Sạc không dây 15W, Màn hình LCD hiển thị W.</p>
+          <div class="price">555.000 VNĐ</div>
+          <a href="#" class="cta-button">ĐẶT MUA NGAY</a>
+        </div>
+
+        <div class="pricing-card">
+          <h3>SMART PLUS 20.000mAh (Phiên bản giới hạn)</h3>
+          <p>PD 30W Max, Sạc không dây 15W, Pin Polymer, Màn hình LCD hiển thị W.</p>
+          <div class="price">999.000 VNĐ</div>
+          <a href="#" class="cta-button">ĐẶT MUA NGAY</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="final-cta">
+      <div class="container">
+        <h2>ĐỪNG ĐỂ PIN QUYẾT ĐỊNH HIỆU SUẤT CỦA BẠN. ĐẶT MUA NGAY.</h2>
+        <p>
+          Hoặc đăng ký nhận tin để không bỏ lỡ các ưu đãi TechCharge độc quyền!
+        </p>
+        <div class="email-form">
+          <input type="email" placeholder="Nhập Email của bạn" required />
+          <button type="submit">ĐĂNG KÝ (Nhận Mã Giảm 10%)</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
